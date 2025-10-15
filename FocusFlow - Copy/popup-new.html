@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=420, initial-scale=1.0">
+    <title>FocusFlow 2025</title>
+    <link rel="stylesheet" href="popup.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html, body {
+            width: 420px !important;
+            min-width: 420px !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>FocusFlow</h1>
+                    <p class="subtitle">Your Study Companion 🚀</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="settings-section">
+            <!-- Universal Tools Section -->
+            <div class="setting-group">
+                <label class="setting-label full-width">
+                    <i class="fas fa-tools"></i>
+                    Universal Tools (Works on ALL Websites)
+                </label>
+                <div class="setting-item">
+                    <label for="universalNotesToggle" class="setting-label">
+                        <i class="fas fa-sticky-note"></i>
+                        Show Notes Button
+                    </label>
+                    <label class="switch">
+                        <input type="checkbox" id="universalNotesToggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label for="universalTimerToggle" class="setting-label">
+                        <i class="fas fa-clock"></i>
+                        Show Timer Button
+                    </label>
+                    <label class="switch">
+                        <input type="checkbox" id="universalTimerToggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Pomodoro Timer Section (Consolidated) -->
+            <div class="setting-group">
+                <label class="setting-label full-width">
+                    <i class="fas fa-stopwatch"></i>
+                    Pomodoro Timer
+                </label>
+                <div class="timer-controls-unified">
+                    <div class="input-with-button">
+                        <input type="number" id="timerDuration" min="1" max="120" value="25" placeholder="Minutes">
+                        <button id="startTimerBtn" class="action-button">
+                            <i class="fas fa-play"></i> Start
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Website Blocking -->
+            <div class="setting-group">
+                <div class="setting-item">
+                    <label for="blockingToggle" class="setting-label">
+                        <i class="fas fa-shield-alt"></i>
+                        Website Blocker
+                    </label>
+                    <label class="switch">
+                        <input type="checkbox" id="blockingToggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Custom Website Blocking -->
+            <div class="setting-group compact">
+                <label for="customBlockInput" class="setting-label full-width">
+                    <i class="fas fa-ban"></i>
+                    Block Custom Site
+                </label>
+                <div class="input-with-button">
+                    <input type="text" id="customBlockInput" placeholder="example.com">
+                    <button id="addBlockBtn" class="action-button">Add</button>
+                </div>
+                <div id="blockListDisplay" class="block-list-display">
+                </div>
+            </div>
+
+            <!-- YouTube Focus Mode -->
+            <div class="setting-group">
+                <div class="setting-item">
+                    <label for="youtubeToggle" class="setting-label">
+                        <i class="fab fa-youtube"></i>
+                        YouTube Focus Mode
+                    </label>
+                    <label class="switch">
+                        <input type="checkbox" id="youtubeToggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Focus Music Player -->
+            <div class="setting-group compact">
+                <label class="setting-label full-width">
+                    <i class="fas fa-music"></i>
+                    Focus Music
+                </label>
+                <div class="music-controls">
+                    <select id="musicSelect" class="music-select">
+                        <option value="">Select Music</option>
+                        <option value="lofi">🎵 Lofi Beats</option>
+                        <option value="rain">🌧️ Rain Sounds</option>
+                        <option value="nature">🌿 Nature Sounds</option>
+                        <option value="whitenoise">🌊 White Noise</option>
+                        <option value="piano">🎹 Piano</option>
+                    </select>
+                    <div class="music-player-controls">
+                        <button id="playMusicBtn" class="music-btn" disabled>
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button id="pauseMusicBtn" class="music-btn" disabled style="display: none;">
+                            <i class="fas fa-pause"></i>
+                        </button>
+                        <button id="stopMusicBtn" class="music-btn" disabled>
+                            <i class="fas fa-stop"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="volume-control">
+                    <i class="fas fa-volume-down"></i>
+                    <input type="range" id="volumeSlider" min="0" max="100" value="50" class="volume-slider">
+                    <i class="fas fa-volume-up"></i>
+                    <span id="volumeValue" class="volume-value">50%</span>
+                </div>
+            </div>
+
+            <!-- Theme Selector -->
+            <div class="setting-group">
+                <label class="setting-label full-width">
+                    <i class="fas fa-palette"></i>
+                    Theme
+                </label>
+                <select id="themeSelect" class="theme-select">
+                    <option value="dark">🌙 Dark (Default)</option>
+                    <option value="light">☀️ Light</option>
+                    <option value="cyberpunk">🌃 Cyberpunk</option>
+                    <option value="pastel">🎨 Pastel</option>
+                    <option value="ocean">🌊 Ocean</option>
+                    <option value="forest">🌲 Forest</option>
+                    <option value="sunset">🌅 Sunset</option>
+                </select>
+            </div>
+
+            <!-- Break Reminders -->
+            <div class="setting-group">
+                <div class="setting-item">
+                    <label for="breakRemindersToggle" class="setting-label">
+                        <i class="fas fa-bell"></i>
+                        Smart Break Reminders
+                    </label>
+                    <label class="switch">
+                        <input type="checkbox" id="breakRemindersToggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="statusMessage" class="status-message"></div>
+        </main>
+
+        <footer class="footer">
+            <p>Developed with <i class="fas fa-heart"></i> by <a href="https://www.linkedin.com/in/boobesh2912" target="_blank" rel="noopener noreferrer">Boo</a></p>
+            <p class="footer-tagline">FocusFlow 2025 • Unlock Your Potential</p>
+        </footer>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=420, initial-scale=1.0">
+    <title>FocusFlow 2025 - START THE UP</title>
+    <link rel="stylesheet" href="popup.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html, body {
+            width: 420px !important;
+            min-width: 420px !important;
+        }
+        
+        /* Study Mode Overlay */
+        .study-mode-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1d3557 0%, #457b9d 100%);
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .study-mode-overlay.hidden {
+            display: none;
+        }
+        
+        .study-mode-content {
+            max-width: 350px;
+        }
+        
+        .study-mode-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .study-mode-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        .study-mode-subtitle {
+            font-size: 16px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .start-study-btn {
+            background: white;
+            color: #1d3557;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .start-study-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .study-active-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .study-active-badge:hover {
+            transform: scale(1.05);
+        }
+        
+        .study-timer-display {
+            font-family: 'SF Mono', monospace;
+            font-weight: 700;
+        }
+        
+        /* Branding Footer */
+        .branding-footer {
+            text-align: center;
+            padding: 15px;
+            background: rgba(29, 53, 87, 0.05);
+            border-top: 1px solid rgba(29, 53, 87, 0.1);
+            margin-top: 20px;
+        }
+        
+        .branding-text {
+            font-size: 11px;
+            color: #64748b;
+            margin-bottom: 5px;
+        }
+        
+        .branding-link {
+            color: #1d3557;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .branding-link:hover {
+            color: #457b9d;
+            text-decoration: underline;
+        }
+        
+        .startup-logo {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1d3557;
+            margin-top: 5px;
+        }
+        
+        /* Quick Music Button */
+        .quick-music-btn {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .quick-music-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Study Mode Overlay (shown when study mode not active) -->
+    <div id="studyModeOverlay" class="study-mode-overlay">
+        <div class="study-mode-content">
+            <div class="study-mode-icon">📚</div>
+            <h2 class="study-mode-title">Ready to Focus?</h2>
+            <p class="study-mode-subtitle">Start your study session to unlock all productivity features and stay focused on your goals!</p>
+            <button id="startStudyBtn" class="start-study-btn">
+                <i class="fas fa-rocket"></i> Start Studying
+            </button>
+            <div style="margin-top: 30px; font-size: 12px; color: rgba(255,255,255,0.7);">
+                <p>✨ Unlock: AI Assistant, Timer, Music & More</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Study Active Badge (shown when study is active) -->
+    <div id="studyActiveBadge" class="study-active-badge" style="display: none;">
+        <span class="study-timer-display" id="studyTimerDisplay">25:00</span>
+        <i class="fas fa-graduation-cap"></i>
+    </div>
+
+    <div class="container" id="mainContainer">
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>FocusFlow</h1>
+                    <p class="subtitle">Your Study Companion 🚀</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Tab Navigation -->
+        <div class="tab-navigation">
+            <button class="tab-btn active" data-tab="features">
+                <i class="fas fa-home"></i> Features
+            </button>
+            <button class="tab-btn" data-tab="stats">
+                <i class="fas fa-chart-line"></i> Stats
+            </button>
+            <button class="tab-btn" data-tab="settings">
+                <i class="fas fa-cog"></i> Settings
+            </button>
+        </div>
+
+        <!-- Features Tab -->
+        <main class="tab-content active" id="featuresTab">
+            <!-- Quick Music Button - AT TOP -->
+            <div class="setting-group">
+                <button id="quickMusicBtn" class="quick-music-btn">
+                    <i class="fas fa-music"></i> Quick Music Player
+                </button>
+            </div>
+
+            <!-- Theme Selector -->
+            <div class="setting-group">
+                <label class="setting-label full-width">
+                    <i class="fas fa-palette"></i>
+                    🎨 Theme
+                </label>
+                <select id="themeSelect" class="theme-select">
+                    <option value="dark">🌙 Dark</option>
+                    <option value="light">☀️ Light</option>
+                    <option value="cyberpunk">🌃 Cyberpunk</option>
+                    <option value="pastel">🎨 Pastel</option>
+                    <option value="ocean">🌊 Ocean</option>
+                    <option value="forest">🌲 Forest</option>
+                    <option value="sunset">🌅 Sunset</option>
+                    <option value="midnight">🌌 Midnight</option>
+                    <option value="rosegold">🌸 Rose Gold</option>
+                    <option value="mint">🍃 Mint</option>
+                    <option value="lavender">💜 Lavender</option>
+                    <option value="mocha">☕ Mocha</option>
+                </select>
+            </div>
+
+            <!-- AI Study Assistant -->
+            <div class="setting-group">
+                <label class="setting-label full-width">
+                    <i class="fas fa-robot"></i>
+                    🧠 AI Study Assistant
+                </label>
+                <button id="openAiSidebarBtn" class="action-button ai-button">
+                    <i class="fas fa-brain"></i> Open AI Assistant
+                </button>
+            </div>
+
+            <!-- Universal Tools -->
+            <div class="setting-group">
+                <label class="setting-label full-width">
+                    <i class="fas fa-tools"></i>
+                    Universal Tools
+                </label>
+                <div class="setting-item">
+                    <label for="universalNotesToggle" class="setting-label">
+                        <i class="fas fa-sticky-note"></i>
+                        Show Notes Button
+                    </label>
+                    <label class="switch">
+                        <input type="checkbox" id="universalNotesToggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label for="universalTimerToggle" class="setting-label">
+                        <i class="fas fa-clock"></i>
+                        Show Timer Button
+                    </label>
+                    <label class="switch">
+                        <input type="checkbox" id="universalTimerToggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Pomodoro Timer -->
+            <div class="setting-group">
+                <label class="setting-label full-width">
+                    <i class="fas fa-stopwatch"></i>
+                    Pomodoro Timer
+                </label>
+                <div class="timer-controls-unified">
+                    <div class="input-with-button">
+                        <input type="number" id="timerDuration" min="1" max="120" value="25" placeholder="Minutes">
+                        <button id="startTimerBtn" class="action-button">
+                            <i class="fas fa-play"></i> Start
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- YouTube Focus Mode -->
+            <div class="setting-group">
+                <label class="setting-label full-width">
+                    <i class="fab fa-youtube"></i>
+                    YouTube Focus Mode
+                </label>
+                <div class="setting-item">
+                    <label for="youtubeToggle" class="setting-label">
+                        Hide Distractions
+                    </label>
+                    <label class="switch">
+                        <input type="checkbox" id="youtubeToggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label for="hideCommentsToggle" class="setting-label">
+                        <i class="fas fa-comment-slash"></i>
+                        Hide Comments
+                    </label>
+                    <label class="switch">
+                        <input type="checkbox" id="hideCommentsToggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <button id="showCommentsBtn" class="action-button" style="margin-top: 10px; display: none;">
+                    <i class="fas fa-comment"></i> Show Comments
+                </button>
+            </div>
+
+            <!-- Website Blocker -->
+            <div class="setting-group">
+                <label class="setting-label full-width">
+                    <i class="fas fa-ban"></i>
+                    Website Blocker
+                </label>
+                <div class="setting-item">
+                    <label for="blockingToggle" class="setting-label">
+                        Enable Blocking
+                    </label>
+                    <label class="switch">
+                        <input type="checkbox" id="blockingToggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="input-with-button">
+                    <input type="text" id="customBlockInput" placeholder="example.com">
+                    <button id="addBlockBtn" class="action-button">
+                        <i class="fas fa-plus"></i> Add
+                    </button>
+                </div>
+                <div id="blockListDisplay" class="block-list"></div>
+            </div>
+
+            <!-- Website Time Limits (NEW) -->
+            <div class="setting-group">
+                <label class="setting-label full-width">
+                    <i class="fas fa-hourglass-half"></i>
+                    Website Time Limits
+                </label>
+                <div class="input-with-button">
+                    <input type="text" id="timeLimitSite" placeholder="example.com">
+                    <input type="number" id="timeLimitMinutes" placeholder="Minutes" min="1" max="480" style="width: 80px;">
+                    <button id="addTimeLimitBtn" class="action-button">
+                        <i class="fas fa-plus"></i> Add
+                    </button>
+                </div>
+                <div id="timeLimitDisplay" class="block-list"></div>
+            </div>
+
+            <!-- Break Reminders -->
+            <div class="setting-group">
+                <label class="setting-label full-width">
+                    <i class="fas fa-bell"></i>
+                    Break Reminders
+                </label>
+                <div class="setting-item">
+                    <label for="breakRemindersToggle" class="setting-label">
+                        Enable Reminders
+                    </label>
+                    <label class="switch">
+                        <input type="checkbox" id="breakRemindersToggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+        </main>
+
+        <!-- Stats Tab (NEW - Gamification) -->
+        <main class="tab-content" id="statsTab" style="display: none;">
+            <div class="stats-container">
+                <!-- Level & XP -->
+                <div class="stat-card level-card">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-info">
+                        <h3>Level <span id="userLevel">1</span></h3>
+                        <div class="xp-bar">
+                            <div class="xp-fill" id="xpFill" style="width: 0%"></div>
+                        </div>
+                        <p class="xp-text"><span id="currentXP">0</span> / <span id="nextLevelXP">100</span> XP</p>
+                    </div>
+                </div>
+
+                <!-- Study Streak -->
+                <div class="stat-card streak-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-info">
+                        <h3>Study Streak</h3>
+                        <p class="stat-value"><span id="studyStreak">0</span> days</p>
+                        <p class="stat-subtitle">Keep it going!</p>
+                    </div>
+                </div>
+
+                <!-- Total Study Time -->
+                <div class="stat-card time-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-info">
+                        <h3>Total Study Time</h3>
+                        <p class="stat-value"><span id="totalStudyTime">0</span> hours</p>
+                        <p class="stat-subtitle">This week</p>
+                    </div>
+                </div>
+
+                <!-- Achievements -->
+                <div class="achievements-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-trophy"></i> Achievements
+                    </h3>
+                    <div id="achievementsList" class="achievements-grid">
+                        <!-- Achievements will be dynamically added -->
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="activity-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-history"></i> Recent Activity
+                    </h3>
+                    <div id="activityList" class="activity-list">
+                        <!-- Activity will be dynamically added -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Settings Tab -->
+        <main class="tab-content" id="settingsTab" style="display: none;">
+            <div class="setting-group">
+                <label class="setting-label full-width">
+                    <i class="fas fa-music"></i>
+                    Focus Music
+                </label>
+                <select id="musicSelect" class="theme-select">
+                    <option value="">Select Music</option>
+                    <option value="lofi">🎵 Lofi Hip Hop</option>
+                    <option value="nature">🌿 Nature Sounds</option>
+                    <option value="rain">🌧️ Rain Sounds</option>
+                    <option value="whitenoise">📻 White Noise</option>
+                    <option value="classical">🎻 Classical</option>
+                    <option value="ambient">🌌 Ambient</option>
+                    <option value="jazz">🎷 Jazz</option>
+                    <option value="piano">🎹 Piano</option>
+                    <option value="binaural_focus">🧠 Binaural Beats - Focus</option>
+                    <option value="binaural_relax">😌 Binaural Beats - Relax</option>
+                    <option value="binaural_sleep">😴 Binaural Beats - Sleep</option>
+                    <option value="binaural_study">📚 Binaural Beats - Study</option>
+                </select>
+                <div class="music-controls">
+                    <button id="playMusicBtn" class="action-button" disabled>
+                        <i class="fas fa-play"></i> Play
+                    </button>
+                    <button id="pauseMusicBtn" class="action-button" style="display: none;">
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button id="stopMusicBtn" class="action-button" disabled>
+                        <i class="fas fa-stop"></i> Stop
+                    </button>
+                </div>
+                <div class="volume-control">
+                    <label>Volume: <span id="volumeValue">50</span>%</label>
+                    <input type="range" id="volumeSlider" min="0" max="100" value="50">
+                </div>
+            </div>
+
+            <!-- Data & Privacy -->
+            <div class="setting-group">
+                <label class="setting-label full-width">
+                    <i class="fas fa-shield-alt"></i>
+                    Data & Privacy
+                </label>
+                <button id="exportDataBtn" class="action-button">
+                    <i class="fas fa-download"></i> Export Data
+                </button>
+                <button id="clearDataBtn" class="action-button" style="background: #ef4444; margin-top: 10px;">
+                    <i class="fas fa-trash"></i> Clear All Data
+                </button>
+            </div>
+        </main>
+
+        <!-- Branding Footer -->
+        <footer class="branding-footer">
+            <div class="startup-logo">
+                <i class="fas fa-rocket"></i> START THE UP
+            </div>
+            <p class="branding-text">
+                Student's Community Platform
+            </p>
+            <p class="branding-text">
+                Developed by <a href="https://www.linkedin.com/in/boobesh2912" target="_blank" class="branding-link">Boo</a>
+            </p>
+            <p class="branding-text" style="font-size: 10px; margin-top: 5px;">
+                Made with ❤️ for Students Worldwide
+            </p>
+        </footer>
+    </div>
+
+    <div id="statusMessage" class="status-message"></div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

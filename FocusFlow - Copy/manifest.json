@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "FocusFlow 2025 - START THE UP",
+  "version": "1.3.0",
+  "description": "Complete productivity suite with AI Study Assistant, Gamification & Study Mode: YouTube focus, notes, Pomodoro timer, website blocker, focus music, and Gemini AI integration | By START THE UP",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "declarativeNetRequest",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["contentScript.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
